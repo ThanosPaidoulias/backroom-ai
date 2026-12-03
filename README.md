@@ -4,6 +4,7 @@
 
 <p align="center">
   <a href="https://backroomai.org"><b>Try it at backroomai.org</b></a> ·
+  <a href="AI.md">AI at the core</a> ·
   <a href="METHODOLOGY.md">How it works</a> ·
   <a href="#technology">Technology</a> ·
   <a href="#about">About</a>
@@ -132,6 +133,19 @@ flowchart LR
 4. **Learn.** Ratings on answers and refused questions are reviewed, and approved lessons improve the next answers.
 
 The same question always finds the same players. Full details: **[METHODOLOGY.md](METHODOLOGY.md)**.
+
+## AI at the core
+
+| | |
+|---|---|
+| **A staff of 7 specialist agents** | Chief Scout, Tactical Analyst, Set-Piece & Aerial Coach, Sports Medicine, Academy & Loans, Finance & MILP Officer, and the Sporting Director who chairs rebuilds |
+| **The right model for each question** | Rules first (free and instant), then Gemini 3.5 Flash Lite, 3.8 Flash or Gemini 4 Hydrogen by difficulty, with a dispatcher as a second opinion and a cost budget |
+| **AI that reads, data that answers** | An expert reader turns football language (English, Greek, Greeklish, slang, typos) into a strict schema; only validated tools touch the database; every answer is checked against the data |
+| **Agents that test and govern it** | A Football Examiner, an Undercover Security Agent (OWASP Top 10 for LLMs), a Jury of models grading answers, and an Expert Panel that approves what the system learns |
+| **Measured** | Refusal F1 0.996, 0 of 336 disguised attacks past the guard, and field-by-field understanding on 1,150 simulated questions |
+| **Built with AI** | Developed with Claude Code as a pair-programming partner, with security-review agents on every change and a person approving every release |
+
+**Read the full story: [AI.md](AI.md)**
 
 ## Technology
 
