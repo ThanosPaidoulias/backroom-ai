@@ -1,0 +1,173 @@
+<p align="center">
+  <a href="https://backroomai.org"><img src="assets/banner.png" alt="Backroom AI: the AI scouting staff for your club" width="100%"></a>
+</p>
+
+<p align="center">
+  <a href="https://backroomai.org"><b>Try it at backroomai.org</b></a> ·
+  <a href="METHODOLOGY.md">How it works</a> ·
+  <a href="#technology">Technology</a> ·
+  <a href="#about">About</a>
+</p>
+
+<p align="center">
+  <img alt="Live" src="https://img.shields.io/badge/status-live-e1062c?style=flat-square">
+  <img alt="Next.js" src="https://img.shields.io/badge/Next.js-16-0b0f17?style=flat-square&logo=nextdotjs">
+  <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-Python%203.13-0b0f17?style=flat-square&logo=fastapi">
+  <img alt="Gemini" src="https://img.shields.io/badge/AI-Google%20Gemini-0b0f17?style=flat-square&logo=googlegemini">
+  <img alt="Tests" src="https://img.shields.io/badge/tests-1%2C500%2B%20server%20%C2%B7%2085%20browser-2a78d6?style=flat-square">
+</p>
+
+---
+
+**Backroom AI** is a football recruitment and tactics platform with an AI club staff. Ask in plain football language
+("left-footed centre backs under 23 with high potential for Asteras Tripolis", "strikers like Haaland but cheaper",
+"what does AEK need this summer?") and get answers built on a database of **157,706 players and 9,522 clubs**: who fits *your*
+club, who is realistic, what the squad lacks, and how to spend the window.
+
+Football is decided by people; good decisions are built on good analysis. Backroom AI is my vision of that analysis: AI that
+thinks like a club's staff, explains every answer, and keeps the human in charge.
+
+> This repository presents the project. The source code is private.
+
+## What it does
+
+### An AI club staff that answers like a backroom team
+
+Questions are understood the way a sporting director would mean them: positions, roles, ages, budgets, the club you are working
+for and the conversation so far. Every player named in the text is in the table below it, in the same order, and every number
+comes from the data, never from the model's imagination.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/screens/ai-staff-dark.png">
+  <img alt="The AI club staff answering a scouting question with a ranked table" src="assets/screens/ai-staff-light.png">
+</picture>
+
+### Players Pool: the whole database, searchable in words or filters
+
+Describe the player you need, or filter by any of 50+ attributes, positions, roles, contract, value and wage. Tables become cards on
+a phone.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/screens/players-pool-dark.png">
+  <img alt="Players Pool with natural-language search and a sortable table" src="assets/screens/players-pool-light.png">
+</picture>
+
+### Compare players, find their twins
+
+Side-by-side profiles with a radar, every attribute, strengths and weaknesses, roles and careers. "Find similar" looks for
+players with the same style and level, cheaper, younger or anywhere.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/screens/compare-players-dark.png">
+  <img alt="Haaland and Mbappé compared on a radar and attribute table" src="assets/screens/compare-players-light.png">
+</picture>
+
+### Tactics & Squad: the club through an analyst's eyes
+
+Best XI in every formation, depth chart, where the squad needs signings and why, contracts and wages with advice, the division
+table by strength, a what-if lab for your own starting XI, and an opponent report.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/screens/tactics-dark.png">
+  <img alt="AEK Athens best XI on a tactics board with line-up and cover" src="assets/screens/tactics-light.png">
+</picture>
+
+### Compare teams, and the match between them
+
+Two clubs side by side: strength by unit, age profile, squad value by line, both best XIs, and a game plan for the match.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/screens/compare-teams-dark.png">
+  <img alt="Real Madrid and Barcelona compared by unit, age and value" src="assets/screens/compare-teams-light.png">
+</picture>
+
+### Transfer Optimizer: the best window inside the budget
+
+Set a budget, a policy and the positions (or let the director propose them). A mathematical optimiser picks the bundle of realistic
+signings that improves the club most, and shows the team before and after.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/screens/transfer-optimizer-dark.png">
+  <img alt="Transfer plan with budget used, rating change and recommended signings" src="assets/screens/transfer-optimizer-light.png">
+</picture>
+
+### Made for every screen
+
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/screens/phone-dark.png">
+    <img alt="Backroom AI on a phone, with the bottom navigation bar" src="assets/screens/phone-light.png" width="260">
+  </picture>
+  &nbsp;&nbsp;
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/screens/signin-dark.png">
+    <img alt="The sign-in card" src="assets/screens/signin-light.png" width="520">
+  </picture>
+</p>
+
+Dark and light themes (following your device), a bottom bar on phones, 166 currencies, metric or imperial heights, wages per week,
+month or year, and four display sizes.
+
+## How it works
+
+```mermaid
+flowchart LR
+    U([Scout / analyst]) -->|question| W[Website<br/>Next.js]
+    W -->|private network| A[API<br/>FastAPI]
+    A --> R{Understand}
+    R -->|rules are sure| T[Football tools]
+    R -->|needs judgement| G[Google Gemini<br/>plans the look-ups]
+    G --> T
+    T --> D[(157k players<br/>DuckDB)]
+    T --> M[Models<br/>similarity · club fit · valuation · optimiser]
+    T --> C[Check<br/>names, numbers, order]
+    C -->|answer + tables + charts| W
+```
+
+1. **Understand.** Rules read the question first (positions, roles, ages, money, clubs, players, follow-ups like "the second one").
+   When they are sure, the answer is instant and free. When the question needs judgement, Gemini plans which look-ups to run.
+2. **Execute.** Only validated football tools touch the data: search, similarity, club fit, squad needs, best XI, the optimiser.
+3. **Write and check.** The answer is written from the results; every player named must be in the data and in the table, in the
+   same order, or the app writes it itself.
+4. **Learn.** Ratings on answers and refused questions are reviewed, and approved lessons improve the next answers.
+
+The same question always finds the same players. Full details: **[METHODOLOGY.md](METHODOLOGY.md)**.
+
+## Technology
+
+| Area | Built with |
+|---|---|
+| Website | Next.js 16, React 19, TypeScript, Tailwind CSS, Saira type, custom football icon set and SVG charts |
+| API | Python 3.13, FastAPI, Uvicorn |
+| Data | DuckDB (players, clubs), SQLite (accounts, history), pandas, NumPy, PyArrow |
+| Models | scikit-learn (gradient-boosted market values), SciPy (mixed-integer transfer optimiser), RapidFuzz (names) |
+| AI | Google Gemini through the google-genai SDK, with a rules-first router and a cost budget |
+| Hosting | Railway (Europe), Docker, a persistent data volume |
+| Edge and security | Cloudflare (DNS, proxy, TLS, bot protection, Turnstile), Google sign-in, encrypted nightly backups to Cloudflare R2 |
+| Email | Resend |
+| Quality | 1,500+ server tests (pytest), 85 browser checks (Playwright), an AI answer battery, a monthly regression check |
+
+## Data and credits
+
+- Players and clubs: the **Football Manager 26** database by Sports Interactive, with the
+  [FM26 transfer data update by pr0](https://www.fmscout.com/a-fm26-transfer-data-update-by-pr0-fmtu.html). Backroom AI is a non-commercial fan project and is not affiliated
+  with Sports Interactive or SEGA, who own the data.
+- Market values: **Transfermarkt** values dated 2026 where available (openly licensed data sets), otherwise the in-game value,
+  otherwise the platform's own estimate.
+
+## Privacy and fair use
+
+Accounts have a daily and weekly allowance; guests can try it without an account. Personal details are never sent to the AI model,
+conversations can be deleted at any time, and the full [privacy notice](https://backroomai.org/privacy) is public.
+
+## About
+
+Built by **Thanos Paidoulias**, out of a love for football and data.
+[LinkedIn](https://www.linkedin.com/in/thanos-paidoulias/) · [GitHub](https://github.com/ThanosPaidoulias)
+
+Feedback is very welcome: try it at **[backroomai.org](https://backroomai.org)** and tell me what you think.
+
+---
+
+<sub>© 2026 Thanos Paidoulias. All rights reserved. This repository contains documentation and images only; the source code is
+private. Football Manager data © Sports Interactive / SEGA.</sub>
