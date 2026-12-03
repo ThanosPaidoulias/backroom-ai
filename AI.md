@@ -48,7 +48,14 @@ Every question is answered by the **cheapest means that can answer it well**.
 
 **Difficulty points** count only signs of judgement, never filters: words to interpret +1, a decision +2, a plan +2, a time
 horizon +1, an explanation +1, each further specialist analysis +1, two or more clubs +1, a rebuild +3. Up to 3 points goes to Flash
-Lite, 4 to 6 to 3.8 Flash, 7 or more with three analyses to Hydrogen. The dispatcher can move a question one step, never further.
+Lite, 4 to 6 to 3.8 Flash, 7 or more with three analyses to Hydrogen.
+
+**The dispatcher** (Gemini 3.1 Flash Lite, reading the question only) gives a second opinion on the same scale. When it rates the
+question cheaper, the cheaper tier wins (two or more steps apart, the middle one); when it rates it dearer, the tier rises one step at
+most, and only with enough points (2 or more for 3.8 Flash, 5 or more for Hydrogen). The points and the dispatcher must both see real
+judgement before a senior model is paid for.
+
+*Not to be confused with the Jury (section 5), whose judges grade answers in testing and do not choose models for live questions.*
 
 Each model uses its own **thinking level** (low, medium, high) chosen by the question's tier; when a model is out of quota it rests
 until Google's reset while the next one takes over.

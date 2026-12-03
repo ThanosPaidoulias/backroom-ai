@@ -51,8 +51,20 @@ work never needs one, and the work that does is checked.
 
 - **Rules first.** A question the platform's own football rules fully understand ("young left backs in Greece under €1M") goes
   straight to the database: instant, exact and free. A model is called only when judgement is needed.
-- **The cheapest model that can do the job.** Difficulty is scored from signs of judgement (a decision, a plan, an explanation,
-  several clubs); simple reading and writing go to Gemini Flash Lite, and only the hardest questions reach the senior models.
+- **A point system picks the model.** Each question earns difficulty points only for signs of judgement, never for plain filters:
+
+  | Sign of judgement | Points |
+  |---|---|
+  | Words to interpret | +1 |
+  | A decision ("should we...") | +2 |
+  | A plan ("how to spend €5M") | +2 |
+  | A time horizon, an explanation, each extra specialist analysis, two or more clubs | +1 each |
+  | A rebuild ("the spine", "an overhaul") | +3 |
+
+  **0-3 points** → Gemini 3.5 Flash Lite · **4-6** → Gemini 3.8 Flash · **7+** with three analyses → Gemini 4 Hydrogen.
+- **An AI dispatcher as a second opinion.** A small, cheap model (Gemini 3.1 Flash Lite) reads only the question and rates its
+  difficulty too. When it says cheaper, the cheaper model wins; when it says dearer, it can raise the choice by one step at most, and
+  only when the points agree. So the expensive models are used only when both the rules and the dispatcher see real judgement.
 - **Two calls, not an open-ended loop.** The model plans one or two look-ups, the database runs them, the model writes once. No
   agent wandering through dozens of paid steps.
 - **Lighter as the budget is used.** An AI credit with warnings at 50%, 70% and 90%; as it runs down every tier moves to cheaper
