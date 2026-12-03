@@ -30,6 +30,52 @@ thinks like a club's staff, explains every answer, and keeps the human in charge
 
 > This repository presents the project. The source code is private.
 
+### At a glance
+
+| | |
+|---|---|
+| **Who it is for** | Scouts, analysts, sporting directors, Football Manager players and anyone who loves football data |
+| **What it covers** | 157,706 players and 9,522 clubs worldwide, every attribute, role, contract, wage and value, with market values from Transfermarkt 2026 where available |
+| **What it answers** | Scouting searches, "players like...", club fit for *your* club, squad weaknesses, best XI in every formation, contracts and wages, opponent reports, and full transfer-window plans within a budget |
+| **How you ask** | In plain football language: English, Greek or Greeklish, slang and typos included ("a ball-winner who can help immediately", "deadwood", "one for the future") |
+| **The AI** | A staff of 7 specialist agents on Google Gemini, chosen per question; the rules answer precise questions instantly and for free |
+| **Trust** | Every player and number comes from the data; the text and the tables always agree; the same question finds the same players |
+| **Where** | On the web at [backroomai.org](https://backroomai.org), on laptop, tablet and phone, in dark and light |
+
+### Accurate and affordable by design
+
+Large language models are powerful but expensive, and they can be confidently wrong. Backroom AI is built so that most of the
+work never needs one, and the work that does is checked.
+
+**How the cost stays low**
+
+- **Rules first.** A question the platform's own football rules fully understand ("young left backs in Greece under €1M") goes
+  straight to the database: instant, exact and free. A model is called only when judgement is needed.
+- **The cheapest model that can do the job.** Difficulty is scored from signs of judgement (a decision, a plan, an explanation,
+  several clubs); simple reading and writing go to Gemini Flash Lite, and only the hardest questions reach the senior models.
+- **Two calls, not an open-ended loop.** The model plans one or two look-ups, the database runs them, the model writes once. No
+  agent wandering through dozens of paid steps.
+- **Lighter as the budget is used.** An AI credit with warnings at 50%, 70% and 90%; as it runs down every tier moves to cheaper
+  models, then to a free model, then to the rules alone. The app never stops answering.
+- **Warm and cached.** Indexes and common readings are prepared at start, so the first visitor gets a fast answer and repeated work
+  is not paid twice.
+
+**How understanding and answers stay accurate**
+
+- **Two readers, settled field by field.** The rules and an expert AI reader both read the question into a strict schema; where
+  they disagree, the one that measured better on that field wins (position, age, price, league, nationality...).
+- **Every value is traced to the words.** A reading must quote the part of the question it came from, so nothing is invented.
+- **Ask, don't guess.** When a question is genuinely unclear, the staff asks one short question with ready answers instead of
+  guessing.
+- **The data answers, the AI explains.** Players come only from exact database queries bound by the question's limits; the model
+  writes from those results, and a checker rejects any text whose names, order or limits do not match the table.
+- **Measured on unseen questions.** 1,150 simulated questions in eight voices, 30% held out: position read right 91% of the time,
+  age 96%, price 92%, league 100%. A change stays only if the held-out score improves.
+- **Tested like an adversary would.** AI agents attack the staff with disguised and off-topic requests (0 of 336 disguises got
+  through), and a jury of models grades full answers; every failure becomes a permanent test.
+
+More in **[AI at the core](AI.md)** and **[How it works](METHODOLOGY.md)**.
+
 ## What it does
 
 ### An AI club staff that answers like a backroom team
