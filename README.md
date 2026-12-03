@@ -81,6 +81,8 @@ work never needs one, and the work that does is checked.
   guessing.
 - **The data answers, the AI explains.** Players come only from exact database queries bound by the question's limits; the model
   writes from those results, and a checker rejects any text whose names, order or limits do not match the table.
+- **Taught by agents, decided by a person.** AI writers, AI judges and a wizard model to settle disagreements found the misreadings;
+  each became a general fix, kept only when unseen questions improved, and approved by me.
 - **Measured on unseen questions.** 1,150 simulated questions in eight voices, 30% held out: position read right 91% of the time,
   age 96%, price 92%, league 100%. A change stays only if the held-out score improves.
 - **Tested like an adversary would.** AI agents attack the staff with disguised and off-topic requests (0 of 336 disguises got
@@ -201,6 +203,8 @@ The same question always finds the same players. Full details: **[METHODOLOGY.md
 | **AI that reads, data that answers** | An expert reader turns football language (English, Greek, Greeklish, slang, typos) into a strict schema; only validated tools touch the database; every answer is checked against the data |
 | **Agents that test and govern it** | A Football Examiner, an Undercover Security Agent (OWASP Top 10 for LLMs), a Jury of models grading answers, and an Expert Panel that approves what the system learns |
 | **Measured** | Refusal F1 0.996, 0 of 336 disguised attacks past the guard, and field-by-field understanding on 1,150 simulated questions |
+| **Agents teaching agents** | Models wrote 1,150 test questions in eight voices, a jury of models graded the answers with a "wizard" model settling disagreements, Claude Code turned each failure into a general fix kept only if unseen questions improved, and I made the final call |
+| **Trained on its own data** | A routing classifier retrained daily from real questions (corrected by users' thumbs down) and a market-value model trained on Transfermarkt 2026; the Gemini models themselves are used as they are |
 | **Built with AI** | Developed with Claude Code as a pair-programming partner, with security-review agents on every change and a person approving every release |
 
 **Read the full story: [AI.md](AI.md)**

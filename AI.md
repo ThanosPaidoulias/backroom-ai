@@ -14,6 +14,7 @@ specialist agents, the agents that test, judge and teach the system, and how the
 4. [The War Room: seven specialists](#4-the-war-room-seven-specialists)
 5. [Agents behind the scenes](#5-agents-behind-the-scenes)
 6. [Learning without retraining](#6-learning-without-retraining)
+   - [Agents teaching agents: the training loop](#agents-teaching-agents-the-training-loop)
 7. [Safety and honesty](#7-safety-and-honesty)
 8. [Measured, not assumed](#8-measured-not-assumed)
 9. [Cost discipline](#9-cost-discipline)
@@ -145,6 +146,53 @@ No model is retrained. The platform remembers how its answers went and draws **l
   coaches the others.
 - **Safeguards**: names, clubs and numbers are replaced by placeholders, so lessons are about questions, not people; a lesson for
   everyone needs several different trusted users and the Expert Panel's approval; one person's lessons apply to that person only.
+
+### Agents teaching agents: the training loop
+
+The rules, the expert reader and the routing were not written once and hoped for the best. They were **taught in rounds**, with AI
+agents playing every role around a human decision-maker:
+
+```mermaid
+flowchart LR
+    Q[Question writers<br/>6 model / thinking-level combinations<br/>8 voices] -->|1,150 questions<br/>with known meanings| S[Backroom AI staff]
+    S -->|readings + full answers| J[Jury<br/>several models grade 1-5]
+    J -->|judges disagree by 2+| Wz[Wizard model<br/>settles the grade]
+    J --> E[Engineer agent<br/>Claude Code]
+    Wz --> E
+    E -->|general fix: rules, vocabulary,<br/>reader instructions, routing| S
+    E -->|kept only if the held-out<br/>30% improves| H{{Human decision<br/>Thanos}}
+    H -->|approve / reject| S
+```
+
+1. **Writers.** Models at different sizes and thinking levels write questions from *known meanings* (300 meanings from the app's own
+   positions, leagues, nations, clubs and concepts) in eight voices: a fan on a phone, a Football Manager veteran, Greek, Greeklish,
+   a scout, a pundit, terse, chatty. Because the meaning is known, every reading can be scored exactly, field by field.
+2. **The staff answers.** The rules and the expert reader read each question; the staff answers it in full.
+3. **Judges.** A jury of models grades each answer (understood, football sense, useful, consistent). Where two judges differ by two
+   or more points, a **wizard** model (Gemini 4 Hydrogen at high thinking) settles it: 166 times in the first 300 answers.
+4. **The engineer.** Claude Code reviews every failure, finds its root cause and writes a **general** fix (never a patch for one
+   question): new football vocabulary, a parser rule, the reader's instructions, a routing rule. 70% of the questions are used to
+   learn, **30% are held out**, and a fix stays only if the held-out score improves.
+5. **The final judge.** I decide what ships: every change is presented with its measurements and tests, and nothing goes live
+   without my approval.
+
+The same pattern runs continuously in smaller loops:
+
+- **The Football Examiner** has a model write new test questions for each of its 20 categories; failures become permanent tests.
+- **Coaching between specialists**: when one specialist agent satisfies users clearly more on a kind of question, its way of
+  answering is passed to the others.
+- **The Expert Panel** (three Gemini 4 Hydrogen agents: football, data, integrity with a veto) decides which learned lessons go live
+  for everyone.
+
+### What is actually trained
+
+Large language models are used as they are; **no Gemini model is fine-tuned**. What is trained on the platform's own data:
+
+| Model | Trained on | Used for |
+|---|---|---|
+| **Routing classifier** (TF-IDF + logistic regression) | The masked questions of the routing log and the tier each received, retrained daily; a thumbs down soon after an answer relabels that question one tier higher | Choosing the model tier without a call, used only when its cross-validated accuracy is 75%+ and it is 70% sure; otherwise the dispatcher decides |
+| **Market-value model** (gradient-boosted trees) | Transfermarkt 2026 values matched to the database | Values for players without a recent market value; 41% typical error against Transfermarkt (the in-game value: 68%) |
+| **Lessons** (not a model: learned rules) | Users' signals, approved by the Expert Panel | How questions are read and how answers are shaped |
 
 ## 7. Safety and honesty
 
